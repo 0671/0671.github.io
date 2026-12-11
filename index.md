@@ -15,6 +15,14 @@ title: 首页
       <span>日志存档 <strong>{{ published_posts.size }}</strong></span>
       <span class="hud-coordinate">CAMP · 0671</span>
     </div>
+    <div class="daily-doodle" data-daily-decoration aria-live="polite">
+      <span class="doodle-icon" data-decoration-icon aria-hidden="true">✦</span>
+      <span class="doodle-copy">
+        <span class="doodle-kicker" data-decoration-kicker>今日营地装饰</span>
+        <strong data-decoration-title>正在装点今日营地</strong>
+      </span>
+      <span class="doodle-meta" data-decoration-meta>每日更新</span>
+    </div>
   </div>
   <div class="hero-mark" aria-hidden="true">
     <img

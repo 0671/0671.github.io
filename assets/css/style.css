@@ -286,6 +286,65 @@ main {
   color: var(--campfire);
 }
 
+.daily-doodle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 560px);
+  min-height: 66px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--doodle-accent, var(--campfire));
+  background: var(--hud-background);
+  box-shadow: 3px 3px 0 rgba(5, 10, 13, 0.48);
+}
+
+.doodle-icon {
+  flex: 0 0 34px;
+  color: var(--doodle-accent, var(--campfire));
+  font-size: 27px;
+  line-height: 1;
+  text-align: center;
+  animation: doodle-bob 2.8s steps(2, end) infinite;
+}
+
+.doodle-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.doodle-kicker {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.doodle-copy strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doodle-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+@keyframes doodle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 .hero-mark {
   width: 300px;
   height: 220px;
@@ -754,6 +813,23 @@ main {
     padding: 56px 0;
   }
 
+  .daily-doodle {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 5px 10px;
+    padding: 10px;
+  }
+
+  .doodle-icon {
+    grid-row: 1 / 3;
+  }
+
+  .doodle-meta {
+    grid-column: 2;
+    margin-left: 0;
+    text-align: left;
+  }
+
   .hero-mark {
     width: min(100%, 300px);
     height: 190px;
@@ -778,5 +854,11 @@ main {
 
   .site-footer p {
     margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-icon {
+    animation: none;
   }
 }

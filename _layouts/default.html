@@ -37,5 +37,8 @@
       <p>静静生长 · 久久为功</p>
     </footer>
     <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}" defer></script>
+    {% if page.url == '/' %}
+      <script src="{{ '/assets/js/daily-decoration.js' | relative_url }}" defer></script>
+    {% endif %}
   </body>
 </html>
