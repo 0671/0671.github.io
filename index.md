@@ -10,7 +10,7 @@ title: 首页
     <p class="hero-description">这里是 0671 的洞穴营地，用文字收集日常、愿望与偶然的灵感。</p>
   </div>
   <div class="hero-mark" aria-hidden="true">
-    <span>🐶</span>
+    <img src="{{ '/assets/images/pixel-dog.svg' | relative_url }}" alt="">
   </div>
 </section>
 
@@ -27,7 +27,12 @@ title: 首页
       <article class="post-card">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y 年 %m 月 %d 日" }}</time>
         <div>
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <h3>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            {% if post.kind %}
+              <span class="post-kind">{{ post.kind | replace: "long-read", "长文" | replace: "essay", "随笔" | replace: "note", "短记" }}</span>
+            {% endif %}
+          </h3>
           {% if post.excerpt %}
             <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
           {% endif %}
