@@ -2,6 +2,7 @@ title: 0671营地
 author: 0671
 description: 记录生活、思考与慢慢生长的自己
 lang: zh-CN
+timezone: Asia/Shanghai
 permalink: /:year/:month/:day/:title/
 plugins:
   - jekyll-seo-tag
