@@ -332,6 +332,7 @@ main {
 }
 
 .hero-mark {
+  position: relative;
   width: 300px;
   height: 220px;
   justify-self: end;
@@ -348,6 +349,25 @@ main {
   height: 100%;
   image-rendering: pixelated;
   object-fit: cover;
+}
+
+.hero-mark .hero-doodle-art {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  width: 76px;
+  height: 76px;
+  image-rendering: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 1px rgba(10, 20, 17, 0.3));
+  animation: doodle-drift 4.5s ease-in-out infinite;
+}
+
+@keyframes doodle-drift {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
 }
 
 .post-section {
@@ -827,7 +847,8 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hud-doodle-icon {
+  .hud-doodle-icon,
+  .hero-doodle-art {
     animation: none;
   }
 }

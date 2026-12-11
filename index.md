@@ -29,6 +29,12 @@ title: 首页
       data-dark-src="{{ '/assets/images/camp-scene.svg' | relative_url }}"
       data-light-src="{{ '/assets/images/camp-scene-day.svg' | relative_url }}"
       alt="">
+    <img
+      class="hero-doodle-art"
+      data-doodle-image
+      data-doodle-base="{{ '/assets/images/doodles/' | relative_url }}"
+      src="{{ '/assets/images/doodles/winter.svg' | relative_url }}"
+      alt="">
   </div>
 </section>
 

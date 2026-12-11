@@ -1,6 +1,7 @@
 (() => {
   const widget = document.querySelector("[data-daily-decoration]");
-  if (!widget) return;
+  const doodleImage = document.querySelector("[data-doodle-image]");
+  if (!widget || !doodleImage) return;
 
   const timeZone = "Asia/Shanghai";
   const root = document.documentElement;
@@ -348,6 +349,100 @@
     ],
   };
 
+  const artworkByEvent = {
+    元旦: "fireworks",
+    情人节: "heart",
+    国际妇女节: "spring",
+    中国植树节: "spring",
+    圣帕特里克节: "spring",
+    世界地球日: "earth",
+    世界读书日: "book",
+    国际劳动节: "harvest",
+    中国青年节: "kite",
+    国际护士节: "spring",
+    国际儿童节: "kite",
+    世界环境日: "earth",
+    国际扫盲日: "book",
+    中国教师节: "book",
+    国际和平日: "peace",
+    中国国庆日: "fireworks",
+    世界动物日: "spring",
+    世界教师日: "book",
+    万圣节: "pumpkin",
+    亡灵节: "marigold",
+    光棍节: "fireworks",
+    世界艾滋病日: "ribbon",
+    世界人权日: "peace",
+    平安夜: "christmas-tree",
+    圣诞节: "christmas-tree",
+    节礼日: "christmas-tree",
+    跨年夜: "fireworks",
+    复活节: "easter",
+    春节: "lanterns",
+    除夕: "lanterns",
+    元宵节: "lanterns",
+    北方小年: "lanterns",
+    南方小年: "lanterns",
+    端午节: "dragon-boat",
+    七夕: "heart",
+    中秋节: "moon-rabbit",
+    清明: "kite",
+    感恩节: "harvest",
+    斋月开始: "crescent",
+    开斋节: "crescent",
+    古尔邦节: "crescent",
+    犹太新年: "apple",
+    赎罪日: "candle",
+    光明节: "menorah",
+  };
+
+  const artworkByEmoji = {
+    "🎆": "fireworks",
+    "🎇": "fireworks",
+    "💝": "heart",
+    "💌": "heart",
+    "🌷": "spring",
+    "🌱": "spring",
+    "☘️": "spring",
+    "🤡": "kite",
+    "🌍": "earth",
+    "📚": "book",
+    "🧰": "harvest",
+    "🚩": "kite",
+    "🩺": "ribbon",
+    "🪁": "kite",
+    "🌿": "earth",
+    "✏️": "book",
+    "🍎": "apple",
+    "🕊️": "peace",
+    "🐾": "spring",
+    "📖": "book",
+    "🎃": "pumpkin",
+    "💀": "marigold",
+    "🌼": "marigold",
+    "✨": "fireworks",
+    "🎗️": "ribbon",
+    "🕯️": "candle",
+    "🎄": "christmas-tree",
+    "🎁": "christmas-tree",
+    "🐣": "easter",
+    "🧧": "lanterns",
+    "🏮": "lanterns",
+    "🐉": "dragon-boat",
+    "🐲": "dragon-boat",
+    "🪷": "marigold",
+    "🌕": "moon-rabbit",
+    "🍂": "autumn",
+    "🍁": "autumn",
+    "🥣": "harvest",
+    "🧨": "lanterns",
+    "🌙": "crescent",
+    "🐑": "crescent",
+    "🕎": "menorah",
+    "❄️": "winter",
+    "☃️": "winter",
+  };
+
   let selectedEvent;
   if (eventList.length > 0) {
     const topPriority = Math.max(...eventList.map((event) => event.priority));
@@ -361,9 +456,12 @@
     kicker.textContent = `${season.label}营地 · ${timePeriod}`;
   }
 
-  icon.textContent = selectedEvent.emoji;
+  icon.textContent = "✦";
   title.textContent = selectedEvent.name;
   meta.textContent = selectedEvent.description;
+  const artwork = artworkByEvent[selectedEvent.name] || artworkByEmoji[selectedEvent.emoji] || season.id;
+  doodleImage.src = `${doodleImage.dataset.doodleBase}${artwork}.svg`;
+  doodleImage.dataset.artwork = artwork;
   widget.setAttribute(
     "aria-label",
     `${kicker.textContent}：${selectedEvent.name}。${selectedEvent.description}`
