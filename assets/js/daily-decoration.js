@@ -420,7 +420,6 @@
     "🎃": "pumpkin",
     "💀": "marigold",
     "🌼": "marigold",
-    "✨": "fireworks",
     "🎗️": "ribbon",
     "🕯️": "candle",
     "🎄": "christmas-tree",
@@ -459,7 +458,8 @@
   icon.textContent = "✦";
   title.textContent = selectedEvent.name;
   meta.textContent = selectedEvent.description;
-  const artwork = artworkByEvent[selectedEvent.name] || artworkByEmoji[selectedEvent.emoji] || season.id;
+  const artwork = artworkByEvent[selectedEvent.name] ||
+    (selectedEvent.kind === "daily" ? season.id : artworkByEmoji[selectedEvent.emoji] || season.id);
   doodleImage.src = `${doodleImage.dataset.doodleBase}${artwork}.svg`;
   doodleImage.dataset.artwork = artwork;
   widget.setAttribute(
