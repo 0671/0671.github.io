@@ -3,14 +3,26 @@ layout: default
 title: 首页
 ---
 
+{% assign published_posts = site.posts | where_exp: "post", "post.date <= site.time" %}
+
 <section class="hero" aria-labelledby="intro-title">
   <div class="hero-copy">
-    <p class="eyebrow">个人博客 · 生活与思考</p>
+    <p class="eyebrow">营地日志 · NO. 0671</p>
     <h1 id="intro-title">记录此刻，<br><em>也记录慢慢生长的自己。</em></h1>
-    <p class="hero-description">这里是 0671 的洞穴营地，用文字收集日常、愿望与偶然的灵感。</p>
+    <p class="hero-description">这里是 0671 的小小营地，收集日常、愿望与偶然的灵感。</p>
+    <div class="camp-hud" aria-label="营地状态">
+      <span class="hud-status"><span class="campfire-light" aria-hidden="true"></span>营火已点亮</span>
+      <span>日志存档 <strong>{{ published_posts.size }}</strong></span>
+      <span class="hud-coordinate">CAMP · 0671</span>
+    </div>
   </div>
   <div class="hero-mark" aria-hidden="true">
-    <img src="{{ '/assets/images/pixel-dog.svg' | relative_url }}" alt="">
+    <img
+      src="{{ '/assets/images/camp-scene.svg' | relative_url }}"
+      data-theme-image
+      data-dark-src="{{ '/assets/images/camp-scene.svg' | relative_url }}"
+      data-light-src="{{ '/assets/images/camp-scene-day.svg' | relative_url }}"
+      alt="">
   </div>
 </section>
 
@@ -21,7 +33,6 @@ title: 首页
   </div>
 
   <div class="post-list">
-  {% assign published_posts = site.posts | where_exp: "post", "post.date <= site.time" %}
   {% include post-list.html posts=published_posts empty_message="第一篇文章正在酝酿中。" %}
   </div>
 </section>

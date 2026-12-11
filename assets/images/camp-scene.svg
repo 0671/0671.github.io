@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 192" shape-rendering="crispEdges">
+  <rect width="256" height="192" fill="#121d28"/>
+  <g fill="#f3d9aa">
+    <path d="M24 24h4v4h-4zM68 48h4v4h-4zM132 20h4v4h-4zM184 52h4v4h-4zM232 28h4v4h-4zM112 60h4v4h-4z"/>
+  </g>
+  <path fill="#f2bc70" d="M204 24h16v4h4v16h-4v4h-16v-4h-4V28h4z"/>
+  <path fill="#243a2c" d="M0 128h16v-8h8v-8h8v8h8v8h16v-16h8v-8h8v8h8v16h16v-8h8v-8h8v8h8v8h20v-16h8v-8h8v8h8v16h20v-8h8v-8h8v8h8v8h12v64H0z"/>
+  <rect y="152" width="256" height="40" fill="#1d3025"/>
+  <path fill="#a88a56" d="M32 144v-16h8v-16h8V96h8V80h8V64h8v16h8v16h8v16h8v16h8v16h8v8H32z"/>
+  <path fill="#dfc48a" d="M48 136v-16h8v-16h8V88h8v16h8v16h8v16h8v8H48z"/>
+  <path fill="#314337" d="M64 144v-16h8v16z"/>
+  <path fill="#566b42" d="M28 144h88v8H28z"/>
+  <g fill="#76513c">
+    <path d="M200 148h32v6h-32zM208 140h6v22h-6zM222 140h6v22h-6z"/>
+  </g>
+  <path fill="#e8753e" d="M210 144v-8h6v-8h6v8h6v8h-6v8h-12z"/>
+  <path fill="#ffd27b" d="M216 144v-8h6v8h6v4h-12z"/>
+  <image href="pixel-dog.svg" x="148" y="100" width="48" height="48" image-rendering="pixelated"/>
+</svg>
