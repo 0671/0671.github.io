@@ -364,6 +364,10 @@
   icon.textContent = selectedEvent.emoji;
   title.textContent = selectedEvent.name;
   meta.textContent = selectedEvent.description;
+  widget.setAttribute(
+    "aria-label",
+    `${kicker.textContent}：${selectedEvent.name}。${selectedEvent.description}`
+  );
   widget.style.setProperty("--doodle-accent", selectedEvent.accent || season.accent);
   widget.dataset.kind = selectedEvent.kind;
   root.dataset.season = season.id;

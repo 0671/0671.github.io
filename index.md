@@ -14,14 +14,12 @@ title: 首页
       <span class="hud-status"><span class="campfire-light" aria-hidden="true"></span>营火已点亮</span>
       <span>日志存档 <strong>{{ published_posts.size }}</strong></span>
       <span class="hud-coordinate">CAMP · 0671</span>
-    </div>
-    <div class="daily-doodle" data-daily-decoration aria-live="polite">
-      <span class="doodle-icon" data-decoration-icon aria-hidden="true">✦</span>
-      <span class="doodle-copy">
-        <span class="doodle-kicker" data-decoration-kicker>今日营地装饰</span>
+      <span class="hud-doodle" data-daily-decoration aria-live="polite">
+        <span class="hud-doodle-icon" data-decoration-icon aria-hidden="true">✦</span>
+        <span class="visually-hidden" data-decoration-kicker>今日营地装饰</span>
         <strong data-decoration-title>正在装点今日营地</strong>
+        <span class="visually-hidden" data-decoration-meta>每日更新</span>
       </span>
-      <span class="doodle-meta" data-decoration-meta>每日更新</span>
     </div>
   </div>
   <div class="hero-mark" aria-hidden="true">

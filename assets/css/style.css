@@ -286,58 +286,44 @@ main {
   color: var(--campfire);
 }
 
-.daily-doodle {
-  display: flex;
+.hud-doodle {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  width: min(100%, 560px);
-  min-height: 66px;
-  margin-top: 16px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--doodle-accent, var(--campfire));
-  background: var(--hud-background);
-  box-shadow: 3px 3px 0 rgba(5, 10, 13, 0.48);
-}
-
-.doodle-icon {
-  flex: 0 0 34px;
-  color: var(--doodle-accent, var(--campfire));
-  font-size: 27px;
-  line-height: 1;
-  text-align: center;
-  animation: doodle-bob 2.8s steps(2, end) infinite;
-}
-
-.doodle-copy {
-  display: grid;
+  gap: 7px;
   min-width: 0;
-  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px dashed var(--line);
+  color: var(--doodle-accent, var(--campfire));
+  white-space: nowrap;
 }
 
-.doodle-kicker {
-  color: var(--muted);
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
+.hud-doodle-icon {
+  color: var(--doodle-accent, var(--campfire));
+  font-size: 15px;
+  line-height: 1;
+  animation: doodle-bob 3s steps(2, end) infinite;
 }
 
-.doodle-copy strong {
+.hud-doodle strong {
   overflow: hidden;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 600;
+  max-width: 150px;
+  margin: 0;
+  color: var(--doodle-accent, var(--campfire));
+  font-size: 12px;
+  font-variant-numeric: normal;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.doodle-meta {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-  text-align: right;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 @keyframes doodle-bob {
@@ -813,23 +799,6 @@ main {
     padding: 56px 0;
   }
 
-  .daily-doodle {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 5px 10px;
-    padding: 10px;
-  }
-
-  .doodle-icon {
-    grid-row: 1 / 3;
-  }
-
-  .doodle-meta {
-    grid-column: 2;
-    margin-left: 0;
-    text-align: left;
-  }
-
   .hero-mark {
     width: min(100%, 300px);
     height: 190px;
@@ -858,7 +827,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .doodle-icon {
+  .hud-doodle-icon {
     animation: none;
   }
 }
