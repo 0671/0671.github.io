@@ -18,8 +18,8 @@
   --frame-background: #24352e;
   --code-background: #111a20;
   --quote-background: rgba(242, 160, 90, 0.08);
-  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
-  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "LXGW WenKai", "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+  --sans: "LXGW WenKai", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 :root[data-theme="light"] {
