@@ -1,3 +1,10 @@
-theme: jekyll-theme-cayman
 title: 0671的洞穴营地~~~
 author: 0671
+description: 记录生活、思考与慢慢生长的自己
+lang: zh-CN
+permalink: /:year/:month/:day/:title/
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - vendor
