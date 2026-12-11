@@ -15,8 +15,11 @@
         <span class="brand-mark" aria-hidden="true"><img src="{{ '/assets/images/pixel-dog.svg' | relative_url }}" alt=""></span>
         <span>{{ site.title }}</span>
       </a>
-      <nav aria-label="主导航">
-        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
+      <nav aria-label="文章分类">
+        <a href="{{ '/timeline/' | relative_url }}" {% if page.url == '/timeline/' %}aria-current="page"{% endif %}>时间流</a>
+        <a href="{{ '/long-read/' | relative_url }}" {% if page.url == '/long-read/' %}aria-current="page"{% endif %}>长文</a>
+        <a href="{{ '/essay/' | relative_url }}" {% if page.url == '/essay/' %}aria-current="page"{% endif %}>随笔</a>
+        <a href="{{ '/note/' | relative_url }}" {% if page.url == '/note/' %}aria-current="page"{% endif %}>短记</a>
         <a href="{{ '/templates/' | relative_url }}" {% if page.url == '/templates/' %}aria-current="page"{% endif %}>写作模板</a>
       </nav>
     </header>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+<section class="archive-page">
+  <header class="archive-header">
+    <p class="eyebrow">文章归档</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+
+  <section class="post-section" aria-label="{{ page.title }}文章列表">
+    {% if page.kind %}
+      {% assign archive_posts = site.posts | where: "kind", page.kind %}
+      {% assign empty_message = "这个分类还没有文章。" %}
+    {% else %}
+      {% assign archive_posts = site.posts %}
+      {% assign empty_message = "还没有发布的文章。" %}
+    {% endif %}
+    {% include post-list.html posts=archive_posts empty_message=empty_message %}
+  </section>
+</section>

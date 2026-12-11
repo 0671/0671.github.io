@@ -22,26 +22,6 @@ title: 首页
 
   <div class="post-list">
   {% assign published_posts = site.posts | where_exp: "post", "post.date <= site.time" %}
-  {% if published_posts.size > 0 %}
-    {% for post in published_posts %}
-      <article class="post-card">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y 年 %m 月 %d 日" }}</time>
-        <div>
-          <h3>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            {% if post.kind %}
-              <span class="post-kind">{{ post.kind | replace: "long-read", "长文" | replace: "essay", "随笔" | replace: "note", "短记" }}</span>
-            {% endif %}
-          </h3>
-          {% if post.excerpt %}
-            <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
-          {% endif %}
-        </div>
-        <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title }}">→</a>
-      </article>
-    {% endfor %}
-  {% else %}
-    <p class="empty-state">第一篇文章正在酝酿中。</p>
-  {% endif %}
+  {% include post-list.html posts=published_posts empty_message="第一篇文章正在酝酿中。" %}
   </div>
 </section>
