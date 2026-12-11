@@ -365,6 +365,20 @@ main {
   animation: doodle-drift 4.5s ease-in-out infinite;
 }
 
+.hero-mark .hero-doodle-art-secondary {
+  top: auto;
+  right: 16px;
+  bottom: 12px;
+  left: auto;
+  width: 64px;
+  height: 64px;
+  animation-delay: -2.25s;
+}
+
+.hero-mark .hero-doodle-art[hidden] {
+  display: none;
+}
+
 @keyframes doodle-drift {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-4px) rotate(2deg); }

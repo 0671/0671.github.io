@@ -35,6 +35,12 @@ title: 首页
       data-doodle-base="{{ '/assets/images/doodles/' | relative_url }}"
       src="{{ '/assets/images/doodles/winter.svg' | relative_url }}"
       alt="">
+    <img
+      class="hero-doodle-art hero-doodle-art-secondary"
+      data-secondary-doodle-image
+      data-doodle-base="{{ '/assets/images/doodles/' | relative_url }}"
+      hidden
+      alt="">
   </div>
 </section>
 
