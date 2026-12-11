@@ -10,7 +10,7 @@ title: 首页
     <p class="hero-description">这里是 0671 的洞穴营地，用文字收集日常、愿望与偶然的灵感。</p>
   </div>
   <div class="hero-mark" aria-hidden="true">
-    <span>洞</span>
+    <span>🐶</span>
   </div>
 </section>
 

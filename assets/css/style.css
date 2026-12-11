@@ -68,7 +68,7 @@ main {
   color: var(--surface);
   background: var(--green-dark);
   border-radius: 50%;
-  font-family: var(--serif);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 
 .brand-mark {
